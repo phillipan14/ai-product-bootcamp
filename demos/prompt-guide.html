@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt guide</title><link rel="stylesheet" href="../fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#10203A;font:18px/1.55 "Instrument Sans",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.lg{width:150px;display:block;margin-bottom:36px}h1{font-size:clamp(36px,8vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:#0B1A4A}h2{font-size:28px;line-height:1.2;margin:52px 0 12px;color:#0B1A4A}p{margin:0 0 14px}.in{font-size:21px}
+pre{white-space:pre-wrap;font:inherit;background:#EFF4FB;border-radius:14px;padding:20px 22px;margin:16px 0 10px;color:#0B1A4A}button{font:inherit;font-weight:600;border:2px solid #2F55A8;color:#2F55A8;background:#fff;border-radius:10px;padding:9px 18px;cursor:pointer}button:hover{background:#2F55A8;color:#fff}
+dl{margin:0}dl>div{border-top:1px solid #C5D0E0;padding:14px 0}dt{font-weight:600;color:#2F55A8}dd{margin:2px 0 0}ul{list-style:none;margin:0;padding:0}li{border-top:1px solid #C5D0E0;padding:16px 0}a{color:#2F55A8;font-weight:600;text-underline-offset:4px}li span{display:block}
+</style></head><body><main>
+<img class="lg" src="../img/arena-lockup-navy.png" alt="Arena School">
+<h1>How to write a prompt</h1>
+<p class="in">A prompt is everything you give an AI before it answers: your words, your files and pictures, and the chat so far. Prompt engineering is testing and improving a prompt until it gives you a good answer nearly every time.</p>
+
+<h2>The four lines</h2>
+<dl>
+<div><dt>Job</dt><dd>What do you want made or done? One sentence.</dd></div>
+<div><dt>Context</dt><dd>Who is it for? What does the AI need to know that only you know?</dd></div>
+<div><dt>Standard</dt><dd>What makes it good? How long? What must it never do?</dd></div>
+<div><dt>Proof</dt><dd>How will it show you it’s right? What must it ask you about first?</dd></div>
+</dl>
+<pre id="t">Job:
+Context:
+Standard:
+Proof: </pre><button data-c="t">Copy</button>
+
+<h2>An example</h2>
+<pre id="e">Job: Write a message asking a student who lost a room deposit to talk to me for ten minutes.
+Context: We’re students building a tool that spots fake adverts. They’re embarrassed about what happened.
+Standard: Under 40 words, friendly, with two times to choose from. Never “Dear user”.
+Proof: Under the message, list anything you guessed.</pre><button data-c="e">Copy</button>
+
+<h2>When the answer isn’t good enough</h2>
+<dl>
+<div><dt>It’s too general</dt><dd>Add context: “It’s for ___, who already know ___.”</dd></div>
+<div><dt>The style is wrong</dt><dd>Paste in one you like: “Write it like this example: ___.”</dd></div>
+<div><dt>It made something up</dt><dd>“Say which parts you guessed. Give me a link for each fact.” Then open the links.</dd></div>
+<div><dt>It changed too much</dt><dd>“Change only ___. Leave everything else exactly as it is.”</dd></div>
+<div><dt>You don’t know what to ask for</dt><dd>“Before you start, ask me three questions.”</dd></div>
+<div><dt>It keeps getting worse</dt><dd>Start a new chat, and put what you learned in the first message.</dd></div>
+</dl>
+
+<h2>Read more</h2>
+<ul>
+<li><a href="https://learn.chatgpt.com/docs/prompting">OpenAI: prompting ChatGPT and Codex</a><span>Start here. It’s short, with examples to copy.</span></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic: prompting best practices</a><span>Longer. Read “Be clear and direct” and “Use examples effectively”.</span></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Google: prompt design strategies</a><span>Good on showing the AI an example.</span></li>
+<li><a href="https://www.promptingguide.ai/zh" lang="zh">提示工程指南 (Prompt Engineering Guide)</a><span>In Chinese. The most complete, with research papers.</span></li>
+</ul>
+<p style="margin-top:28px">Some of these sites may not open on every network. The advice above covers the main points.</p>
+</main><script>
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=async()=>{const e=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(e.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(e);b.textContent="Selected: now copy it"}setTimeout(()=>b.textContent="Copy",2000)})
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent or run?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px 20px;background:#fff;color:#0B1A4A;font:22px/1.4 "Instrument Sans",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+.top{display:flex;justify-content:space-between;width:100%;max-width:820px;font-weight:600;font-size:24px}
+.bar{width:100%;max-width:820px;height:12px;border-radius:6px;background:#E3EAF4;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#2F55A8}
+.card{width:100%;max-width:820px;min-height:300px;border:3px solid #2F55A8;border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}.card p{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.35}.price{color:#2F55A8;font-weight:700;font-size:26px;margin-bottom:14px!important}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:820px}button{font:inherit;font-size:28px;font-weight:700;padding:22px;border-radius:16px;border:3px solid #0B1A4A;background:#fff;color:#0B1A4A;cursor:pointer}button.f{background:#0B1A4A;color:#fff}button:hover{background:#2F55A8;border-color:#2F55A8;color:#fff}button:focus-visible{outline:4px solid #8FB2EE}
+.say{min-height:34px;margin:0;text-align:center;font-weight:600;color:#2F55A8}.one{grid-column:1/-1}
+</style></head><body>
+<div class="top"><span id="m">¥21,000</span><span id="s">Rooms found: 0</span></div>
+<div class="bar"><i id="b"></i></div>
+<div class="card" id="c" aria-live="polite"></div>
+<p class="say" id="y"></p>
+<div class="go" id="g"></div>
+<script>
+const A=[ // advert, price, is it real?, what to say afterwards
+["Sunny room near the metro. Come and see it on Saturday at 2.","¥2,100 a month",1,"Real! You visited. It even had a window."],
+["Huge flat, city centre, private pool. Pay the deposit today and I’ll post you the key.","¥900 a month",0,"The key was a photo of a key."],
+["I’m a doctor working abroad, so nobody can show you the room. My cousin takes gift cards.","¥1,200 a month",0,"He wasn’t a doctor. He wasn’t abroad."],
+["Small room, noisy street, honest landlord. Two flatmates will show you round.","¥1,600 a month",1,"Real! The street is very noisy."],
+["Six people are paying right now. Send ¥7,000 in the next five minutes.","¥1,500 a month",0,"There were six people. All of them were him."],
+["Room with a cat. The cat interviews you first, in person.","¥1,900 a month",1,"Real! The cat said yes."],
+["Photos are from my other flat, which is a hotel.","¥1,000 a month",0,"It was a very nice hotel."],
+["Fifth floor, no lift. Sign the contract at the office, then pay.","¥1,700 a month",1,"Real! Your legs are strong now."],
+["Don’t tell the platform. Message my private account. Trust me, bro.","¥1,100 a month",0,"You trusted him, bro."],
+["Shared kitchen. Come for dinner first and see if you like us.","¥2,000 a month",1,"Real! They made dumplings."],
+["No visits, the room is shy. The deposit helps it feel safe.","¥800 a month",0,"The room is still shy. You’re still homeless."],
+["Old building, warm heating. The last tenant will answer your questions.","¥1,800 a month",1,"Real! The last tenant says hello."]];
+const $=i=>document.getElementById(i);let q,i,money,rooms,end,tick,wait;
+function btn(t,f,c){const b=document.createElement("button");b.textContent=t;b.className=c||"";b.onclick=f;$("g").append(b);return b}
+function card(h){$("c").innerHTML=h}
+function show(){$("m").textContent="¥"+money.toLocaleString("en");$("s").textContent="Rooms found: "+rooms}
+function intro(){money=21000;rooms=0;show();$("b").style.width="100%";$("y").textContent="";$("g").innerHTML="";card("<h1>Rent or run?</h1><p>You have 30 seconds and three deposits. Visit the real rooms. Run from the fake ones.</p>");btn("Start",start,"f one")}
+function start(){q=A.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);i=0;end=Date.now()+30000;wait=0;clearInterval(tick);tick=setInterval(()=>{const l=end-Date.now();$("b").style.width=Math.max(0,l/300)+"%";if(l<=0)over()},100);$("y").textContent="";next()}
+function next(){wait=0;if(i>=q.length)return over();$("g").innerHTML="";card(`<p class="price">${q[i][1]}</p><p>${q[i][0]}</p>`);btn("Rent it",()=>pick(1),"f");btn("Run!",()=>pick(0))}
+function pick(r){if(wait)return;wait=1;const a=q[i++];
+ if(r&&a[2]){rooms++;$("y").textContent=a[3]}else if(r){money-=7000;$("y").textContent="Fake! "+a[3]}else $("y").textContent=a[2]?"That one was real. Oh well.":"Good. That one was fake.";
+ show();if(money<=0)return over();setTimeout(()=>{if(wait)next()},900)}
+function over(){clearInterval(tick);wait=0;$("g").innerHTML="";const w=money<=0?"You’re broke. The landlord bought a boat.":rooms>=4&&money===21000?"You win. Your mother is proud.":money===21000?"You kept your money, and you’re sleeping at a friend’s.":"You found a room. You also paid for a fake one.";
+ card(`<h1>${rooms} ${rooms===1?"room":"rooms"}, ¥${money.toLocaleString("en")} left</h1><p>${w}</p>`);btn("Play again",()=>{intro();start()},"f one")}
+intro();
+</script></body></html>

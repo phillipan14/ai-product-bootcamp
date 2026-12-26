@@ -224,6 +224,7 @@ section:has(>.tdg)>.vh,section:has(>.tds)>.vh{font-size:68px!important;line-heig
 .d1-ct .sw{display:grid}.d1-ct .sw>*{grid-area:1/1}.d1-ct .x{opacity:0}deck-stage .d1-ct:not(.on) .x{opacity:1}deck-stage .d1-ct:not(.on) .y{opacity:0}
 deck-stage .d1-ct:not(.on) .kn{left:70%}deck-stage .d1-ct:not(.on) .wa{width:52.5%!important}deck-stage .d1-ct:not(.on) .wl{width:47.5%!important}
 .d1-box{display:block;margin-top:10px;padding:12px 22px;background:#F5F8FD;border-radius:10px;font-size:34px;line-height:1.25;font-weight:400;color:#26304F}.d1-box b{color:#0B1A4A}
+.d1-ad>div{grid-template-columns:300px 1fr}.d1-gd{display:grid;grid-template-columns:460px 1fr;gap:100px;align-items:center}.d1-gd img{width:460px;border:3px solid #B3BFDB;border-radius:20px}.d1-gd p{font-size:40px;line-height:1.3;margin:0 0 34px}.d1-gd p b{display:block;font-size:46px;color:#2F55A8}.d1-go{color:#2F55A8;font-size:38px;font-weight:600;text-underline-offset:6px}.vh .d1-go{font-family:"Newsreader",sans-serif;white-space:nowrap;margin-left:18px}
 .dw{flex:1;min-height:0;display:grid;grid-template-columns:1fr 680px;gap:80px;margin:44px 0 56px}.dw>div:first-child{display:flex;flex-direction:column;justify-content:space-between}.dw ol{list-style:none;margin:0;padding:0;display:grid;gap:30px}.dw li{display:grid;grid-template-columns:70px 1fr;align-items:baseline;font-size:44px;line-height:1.25;color:#26304F}.dw li i{font:400 60px/1 var(--font-display);color:#2F55A8}.dw li b{font-weight:600;color:#0B1A4A}.dw-p{position:relative;background:#F5F8FD;border-radius:18px;display:grid;place-items:center;padding:30px;min-height:0}.dw-p>p{position:absolute;font-size:40px;color:#2F55A8;font-weight:600;margin:0}.dw-p .bd{position:relative;width:500px}.dw-p:has(.on)>p{display:none}.dw .xtimer{margin:0;background:none;border-top:1px solid #D9E1F0;border-radius:0;padding:16px 0 0;gap:30px;display:flex;align-items:center}.dw .xtimer button{background:#2F55A8;color:#FFFFFF;padding:14px 32px}.dw .tdisp{color:#0B1A4A;font-size:72px;line-height:1}.dw .tafter{font-size:32px;color:#2F55A8;font-weight:600}
 .scn:has(img:is([src*="s-day1-4"],[src*="s-day1-5"],[src*="s-day1-6"],[src*="s-day1-7"])){grid-template-columns:1060px 1fr}section:has(>.scn img:is([src*="s-day1-4"],[src*="s-day1-5"],[src*="s-day1-6"],[src*="s-day1-7"]))>.vh{font-size:62px!important;max-width:none!important}
 .d1-ct .who{font-size:58px;font-weight:700;letter-spacing:-.02em}
@@ -504,7 +505,82 @@ section:not([data-label=Title])::after{font-weight:500;font-size:22px}
 if(d&&d.goTo&&n<=S.length&&!S[n-1].hasAttribute("data-deck-active"))d.goTo(n-1)})})();
 addEventListener("load",function(){[].forEach.call(document.querySelectorAll("deck-stage>section"),function(s){if(!s.querySelector(".ta"))return;var B=s.querySelectorAll("[data-s]");
 function f(){s.classList.toggle("done",!!B.length&&[].every.call(B,function(b){return b.classList.contains("on")}))}
-f();new MutationObserver(f).observe(s,{subtree:true,attributes:true,attributeFilter:["class"]})})});</script></head>
+f();new MutationObserver(f).observe(s,{subtree:true,attributes:true,attributeFilter:["class"]})})});</script><style>
+.go{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;justify-content:center;padding:80px 120px;box-sizing:border-box;color:#0B1A4A;background:#fff}
+section[data-go=ready]>.go,section[data-go=run]>.go,section[data-go=done]>.go{display:flex}
+section[data-go]:not([data-go=brief])::after{display:none}
+.go>div{display:none}section[data-go=ready] .go-a,section[data-go=run] .go-b,section[data-go=done] .go-c{display:block}
+section:is([data-go=ready],[data-go=done])>.go{background:#0B1A4A;color:#fff}
+.go small{display:block;font-size:40px;font-weight:600;color:#A9BEEA;margin:0 0 18px}.go h3{font:500 92px/1.06 var(--font-display);letter-spacing:-.02em;margin:0;max-width:1560px;text-wrap:balance}
+.go .w{font-size:42px;line-height:1.35;margin:28px 0 0;color:#DCE6F8;max-width:1450px}
+.go button{font:600 34px/1 Newsreader,serif;border:0;border-radius:999px;cursor:pointer;padding:20px 38px;background:#EFF4FB;color:#0B1A4A}
+.go .big{font-size:120px;padding:44px 110px 50px;background:#fff;color:#0B1A4A;margin:64px 40px 0 0}.go .len{font-size:60px;color:#fff;vertical-align:22px}
+.go-b{width:100%}.go-b .st{display:flex;justify-content:space-between;align-items:baseline;font-size:38px;color:#53617A;gap:60px}.go-b .st b{color:#2F55A8;white-space:nowrap}
+.go .clk{font:400 400px/.95 var(--font-display);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.045em;margin:26px 0 10px;color:#0B1A4A}.go .clk.end{color:#2F55A8}
+.go .seg{display:flex;gap:10px;margin:0 0 44px}.go .seg i{height:16px;border-radius:8px;background:#DCE6F6;overflow:hidden;flex:1}.go .seg u{display:block;height:100%;width:0;background:#2F55A8}
+.go-b h4{font-size:64px;line-height:1.1;font-weight:600;margin:0;color:#0B1A4A}.go-b .how{font-size:44px;line-height:1.3;margin:16px 0 0;color:#10203A;max-width:1640px;text-wrap:pretty;min-height:114px}
+.go-b.cs{display:none}section[data-go=run] .go-b.cs{display:grid;grid-template-columns:1fr 600px;gap:0 70px}.go-b.cs .st{grid-column:1/-1}.go-b.cs .clk{font-size:300px}.go-b.cs h4{font-size:54px}.go-b.cs .how{font-size:40px}.go-b.cs aside{background:#EFF4FB;border-radius:18px;padding:34px 38px;align-self:center;font-size:34px;line-height:1.32}.go-b.cs aside small{font-size:30px;color:#2F55A8;margin:0 0 10px}.go-b.cs aside p{margin:0}.go-b.cs aside b:not(:first-child)::before{content:"\A";white-space:pre}
+.go .ctl{position:absolute;right:56px;bottom:32px;display:flex;gap:14px}.go .ctl button{font-size:26px;padding:12px 24px}section[data-go=ready] .ctl button,section[data-go=done] .ctl button{background:#24376F;color:#fff}
+.go .warn{position:absolute;left:0;right:0;top:0;padding:26px 120px;background:#2F55A8;color:#fff;font-size:42px;font-weight:600;display:none}.go .warn.on{display:block}
+section[data-go]:has(>.tsk)>.xtimer .tafter{display:block;font-size:32px;color:#53617A;max-width:none}section[data-go]:has(>.tsk)>.xtimer .tdisp{font-size:44px!important}
+section[data-go]>.go~.lk{z-index:31}section:is([data-go=ready],[data-go=done])>.lk{background-image:url(img/arena-lockup-ivory.png)}
+</style><script>(function(){
+var G={"rounds": {}, "side": []},last=0;
+function f(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function txt(s,q){var e=s.querySelector(q);return e?e.innerHTML:""}
+function len(t){return t%60?(t<60?t+" seconds":f(t)+" minutes"):t==60?"1 minute":t/60+" minutes"}
+function beep(){try{var C=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());C.resume();[0,.28].forEach(function(d,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+d;o.connect(g);g.connect(C.destination);o.frequency.value=i?880:660;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)})}catch(e){}}
+function Act(s,n){                                   // one exercise slide
+  var x=s.querySelector(".xtimer"),k=s.querySelector(".tsk"),R=(G.rounds[n]||[1,"Round"]),r=1,iv=0,warned=0,me=this;
+  var T=k?x.dataset.steps.split(",").map(Number):[+x.dataset.sec],Q=T.slice(),t0=0;
+  var L=k?[].map.call(k.querySelectorAll("li"),function(l){return[l.querySelector("b").innerHTML,l.querySelector("p").innerHTML]}):[];
+  var h=s.querySelector(".vh"),title=(h.querySelector(".ta")||h).cloneNode(true);[].forEach.call(title.querySelectorAll(".ey,.d1-go,.d3-go"),function(e){e.remove()});title=title.innerHTML;
+  var o=mk("div","go"),a=mk("div","go-a"),b=mk("div","go-b"),c=mk("div","go-c"),w=mk("div","warn","Still running. Press again to stop early"),ctl=mk("div","ctl");
+  var sum=T.reduce(function(p,q){return p+q},0),cs=k&&k.querySelector(".case");
+  a.innerHTML='<small></small><h3>'+title+'</h3><p class="w">'+txt(s,".tsk-w")+'</p><button class="big">Go</button><span class="len">'+len(sum)+'</span>';
+  b.innerHTML='<div class="st"><span>'+title+'</span><b></b></div><div class="mn"><div class="clk"></div><div class="seg">'+T.map(function(q){return'<i style="flex-grow:'+q+'"><u></u></i>'}).join("")+'</div><h4></h4><p class="how"></p></div>'+(cs?"<aside>"+cs.innerHTML+"</aside>":"");if(cs)b.classList.add("cs");
+  var hand="",lt=s.querySelectorAll(".tsk aside .lt");if(lt[0])hand=lt[0].querySelector("p").innerHTML;
+  c.innerHTML='<small></small><h3>Time’s up. Eyes up here</h3>'+(hand?'<p class="w"><b>You finish with:</b> '+hand+'</p>':"");
+  function bt(t,g){var e=mk("button","",t);e.onclick=function(v){v.stopPropagation();g();e.blur()};ctl.appendChild(e);return e}
+  var plus=bt("+1 minute",function(){var i=at()[0];Q[i]+=60;tick()}),stop=bt("Stop",function(){end()}),steps=bt("See the steps",function(){set("brief")}),skip=bt("Finish here",function(){r=R[0];set("done")});
+  [a,b,c,w,ctl].forEach(function(e){o.appendChild(e)});if(k)s.insertBefore(o,s.querySelector(".lk"));
+  a.querySelector(".big").onclick=function(v){v.stopPropagation();v.target.blur();start()};
+  if(k){x.querySelector("button").removeAttribute("onclick");x.querySelector("button").textContent="Ready?";x.querySelector("button").onclick=function(v){v.target.blur();set(iv?"run":"ready")};x.querySelector(".tdisp").textContent=len(sum);x.querySelector(".tafter").textContent=R[0]>1?R[0]+" "+R[1].toLowerCase()+"s, one clock each":""}
+  function el(){return Math.floor((Date.now()-t0)/1000)}
+  function at(){var e=0,q=el();for(var i=0;i<Q.length;i++){e+=Q[i];if(q<e)return[i,e-q]}return[Q.length-1,0]}
+  function set(z){s.dataset.go=z;if(z!="run"){w.classList.remove("on");warned=0}
+    a.querySelector("small").textContent=R[0]>1?R[1]+" "+r+" of "+R[0]:"Everybody ready?";c.querySelector("small").textContent=R[0]>1?R[1]+" "+r+" of "+R[0]+" finished":"Stop";
+    plus.hidden=stop.hidden=z!="run";steps.hidden=z=="done";skip.hidden=!(R[0]>1&&r<R[0]&&z!="run");[plus,stop,steps,skip].forEach(function(e){e.style.display=e.hidden?"none":""})}
+  function tick(){var q=el(),all=Q.reduce(function(p,v){return p+v},0),l=Math.max(0,all-q),i=at()[0],d=b.querySelector(".clk");
+    d.textContent=f(l);d.classList.toggle("end",l<=30);
+    b.querySelector(".st b").textContent=(Q.length>1?"Step "+(i+1)+" of "+Q.length+", "+f(at()[1])+" left":"");
+    if(L[i]&&b._i!==i){b._i=i;b.querySelector("h4").innerHTML=L[i][0];b.querySelector(".how").innerHTML=L[i][1]}
+    var e=0;[].forEach.call(b.querySelectorAll(".seg u"),function(u,j){u.style.width=Math.max(0,Math.min(1,(q-e)/Q[j]))*100+"%";e+=Q[j]});
+    if(l<=0){beep();end()}}
+  function start(){clearInterval(iv);Q=T.slice();t0=Date.now();b._i=-1;iv=setInterval(tick,250);set("run");tick()}
+  function end(){clearInterval(iv);iv=0;set("done")}
+  me.next=function(ev){var z=s.dataset.go;                // true: we used the press. false: let the deck move on
+    if(!k){var B=x.querySelector("button");              // the picture has to stay up, so the clock stays in its corner
+      if(!me.on){me.on=1;B.click();return true}
+      if(x._iv&&!warned){warned=1;x.querySelector(".tafter").textContent="Still running. Press again to stop early";setTimeout(function(){warned=0},4000);return true}
+      if(x._iv){B.click();return true}return false}
+    if(z=="brief"){set(iv?"run":"ready");return true}
+    if(z=="ready"){start();return true}
+    if(z=="run"){if(!warned){warned=1;w.classList.add("on");setTimeout(function(){warned=0;w.classList.remove("on")},4000)}else end();return true}
+    if(r<R[0]){r++;set("ready");return true}return false};
+  me.back=function(){var z=s.dataset.go;if(!k||z=="brief")return false;set("brief");return true};
+  me.reset=function(){if(s.dataset.go=="done"&&r>=R[0]){r=1;set("brief")}if(!k&&!x._iv)me.on=0};
+  me.step=function(i,left){clearInterval(iv);iv=0;Q=T.slice();var e=0;for(var j=0;j<i;j++)e+=Q[j];t0=Date.now()-(e+1)*1000;b._i=-1;set("run");tick()};      // for the overflow check
+  me.count=L.length;if(k)set("brief")}
+addEventListener("load",function(){[].forEach.call(document.querySelectorAll("deck-stage>section"),function(s,i){var x=s.querySelector(".xtimer");if(!x)return;
+  if(G.side.indexOf(i+1)>=0){x.innerHTML='<div class="tafter">Keep this going while the next slide is up</div>';s.dataset.go="brief";return}
+  s._go=new Act(s,i+1);new MutationObserver(function(){if(!s.hasAttribute("data-deck-active"))s._go.reset()}).observe(s,{attributes:true,attributeFilter:["data-deck-active"]})})});
+addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var n=["ArrowRight","PageDown"," ","Spacebar"].indexOf(e.key)>=0,p=["ArrowLeft","PageUp"].indexOf(e.key)>=0;if(!n&&!p)return;
+  var t=e.target;if(t&&t.closest&&t.closest("input,textarea,button"))return;var s=document.querySelector("deck-stage>section[data-deck-active]"),g=s&&s._go;if(!g)return;
+  if(n&&e.isTrusted&&(e.repeat||Date.now()-last<350)){e.preventDefault();e.stopImmediatePropagation();return}     // a bouncing clicker can't skip GO
+  last=Date.now();if(n?g.next(e):g.back()){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();</script></head>
 <body><deck-stage width="1920" height="1080" no-rail>
 <section data-short="&lt;li&gt;16:00-16:25, strict: every slide has a clock time.&lt;/li&gt;&lt;li&gt;BRING: this afternoon’s page and promise, one real quote with permission, and Tuesday’s picture, clip or voice.&lt;/li&gt;&lt;li&gt;&lt;b&gt;HAND IN:&lt;/b&gt; a tested first three seconds and a four-shot plan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;LATE?&lt;/b&gt; Skip the study (1 min), then the second vote on slide 8.&lt;/li&gt;" data-label="Title" class="dark" data-speaker-notes="16:00-16:25, strict: every slide has a clock time. BRING: this afternoon’s page and promise, one real quote with permission, and Tuesday’s picture, clip or voice. HAND IN: a tested first three seconds and a four-shot plan. You film it in the next session, send it to people tonight, and may open Demo Day with it. One advert a team, all week. The argument: a small budget can work if the promise is clear, so write and test the words first; AI can now give you a face in many languages; so choose the face that does the job your advert needs. BEFORE CLASS: open the deck with start-decks, and test the three HeyGen samples on slide 6 (helper’s page). Coca-Cola and amaysim, slides 11 and 12, are spares. Every film slide works without its film. LATE? Skip the study (1 min), then the second vote on slide 8. Never cut the room test."><div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 1.5px);background-size:32px 32px;"></div><div class="brand">Arena School</div><div class="cv"><div><h1>Make an <em>advert</em> with AI</h1><p class="sub">Your page is live. Now give a busy friend a reason to open it.</p><p class="can"><b>By the end you can</b> choose how an advert should win trust, and stop a busy friend in three seconds.</p></div><div class="rel"><svg viewBox="0 0 620 430" style="width:100%;max-height:100%;display:block" aria-hidden="true" font-family="Newsreader,Arial,sans-serif"><rect x="170" y="10" width="250" height="410" rx="36" fill="#FFFFFF"/><rect x="190" y="40" width="210" height="150" rx="16" fill="#D3DEF5"/><rect x="190" y="206" width="210" height="150" rx="16" fill="#A9BEEA"/><path d="M190 372h210" stroke="#B3BFDB" stroke-width="20"/><text x="295" y="130" font-size="32" fill="#0B1A4A" font-weight="600" text-anchor="middle">Hi, we’re…</text><text x="295" y="276" font-size="34" fill="#0B1A4A" font-weight="700" text-anchor="middle">This room</text><text x="295" y="318" font-size="34" fill="#0B1A4A" font-weight="700" text-anchor="middle">is fake</text><path d="M130 300V100m-26 30l26-30 26 30" fill="none" stroke="#D3DEF5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="500" y="295" font-size="56" fill="#A9BEEA" font-weight="700" text-anchor="middle">3 sec</text></svg></div></div><div class="foot"><span>Day 5, 16:00</span><span>AI Product Bootcamp</span></div></section>
 <section data-short="&lt;li&gt;&lt;b&gt;16:00, 2 min&lt;/b&gt; with the cover.&lt;/li&gt;&lt;li&gt;WHO: Michael Dubin, Los Angeles, 2012, co-founder of Dollar Shave Club, a small new razor company.&lt;/li&gt;&lt;li&gt;&lt;b&gt;ASK:&lt;/b&gt; what did he promise, in one line?&lt;/li&gt;" data-label="Story" class="light" data-speaker-notes="16:00, 2 min with the cover. WHO: Michael Dubin, Los Angeles, 2012, co-founder of Dollar Shave Club, a small new razor company. Men were paying too much for razors in shops. He helped write the jokes, starred in one short advert himself, and says he spent about $4,500. Guess the orders before the second click. ASK: what did he promise, in one line? Dubin had trained in comedy. A friend directed it and helped with the jokes, so $4,500 was a friend’s price. Some accounts say 12,000 sign-ups, not orders. He and his friends packed the boxes by hand. Unilever bought the company in 2016, for a reported $1 billion; the advert started it, it didn’t do it alone. Don’t play the advert: its title has a swear word in it. Source: builtin.com/articles/dollar-shave-club-viral-video-real-business ; fortune.com/2015/03/10/dollar-shave-club-founding ; en.wikipedia.org/wiki/Dollar_Shave_Club ; entrepreneur.com/article/224282"><h2 class="vh">One clear promise can beat a big budget</h2><div class="scn" data-case="Dollar Shave Club"><figure><figcaption><i></i><i></i><i></i><span>builtin.com</span></figcaption><img src="img/s-day5-3-dollar-shave.jpg" alt="Screenshot of builtin.com"></figure><div class="scn-p"><p class="scn-q">One film, about $4,500. How many orders came in the first two days?</p><div class="bd" data-s><b>One promise</b><p>Good razors, sent to your door, for a few dollars a month</p></div><div class="bd" data-s><b>12,000 orders in two days</b><p>So many people came that the site went down</p></div><div class="bd" data-s><b>For you</b><p>You have a phone and a real quote. That’s enough to start</p></div></div></div><i class="lk"></i></section>
