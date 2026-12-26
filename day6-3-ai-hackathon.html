@@ -589,13 +589,13 @@ function Act(s,n){                                   // one exercise slide
   if(!k){Z=[].map.call(s.querySelectorAll("ol>li"),function(l){var c=l.cloneNode(true),n=c.querySelector("i");if(n)n.remove();return c.innerHTML});
     if(dw){var pic=dw.querySelector(".dw-p .bd");art=pic.innerHTML;pic.remove();dw.querySelector(".dw-p p").textContent="The picture is hidden\nuntil we start.";if(Z.length<4)Z=Z.slice(-1)}}
   var h=s.querySelector(".vh"),title=(h.querySelector(".ta")||h).cloneNode(true);[].forEach.call(title.querySelectorAll(".ey,.d1-go,.d3-go"),function(e){e.remove()});title=title.innerHTML;
-  var o=mk("div","go"),a=mk("div","go-a"),b=mk("div","go-b"),c=mk("div","go-c"),w=mk("div","warn","Still running. Press again to stop early"),ctl=mk("div","ctl");
+  var o=mk("div","go"),a=mk("div","go-a"),b=mk("div","go-b"),c=mk("div","go-c"),w=mk("div","warn","Still running. Press again to stop early."),ctl=mk("div","ctl");
   var sum=T.reduce(function(p,q){return p+q},0),cs=k&&(k.querySelector(".case")||(/on the right/.test(k.querySelector("ol").textContent)?k.querySelector("aside .g"):null)),of=R[2]||0;
   a.innerHTML='<small></small><h3>'+title+'</h3><p class="w">'+txt(s,".tsk-w")+'</p><button class="big">Go</button><span class="len">'+len(sum)+'</span>';
   b.innerHTML='<div class="st"><span>'+title+'</span><b></b></div><div class="mn"><div class="clk"></div><div class="seg">'+T.map(function(q){return'<i style="flex-grow:'+q+'"><u></u></i>'}).join("")+'</div><h4></h4><p class="how"></p></div>'+(cs?"<aside>"+cs.innerHTML+"</aside>":"");if(cs)b.classList.add("cs");
   if(!k){b.querySelector("h4").remove();b.querySelector(".how").outerHTML='<ul class="all n'+Z.length+'">'+Z.map(function(z){return"<li>"+z+"</li>"}).join("")+"</ul>";if(art){b.classList.add("gp");b.insertAdjacentHTML("beforeend",'<div class="art">'+art+"</div>")}}
   var hand="",lt=s.querySelectorAll(".tsk aside .lt");if(lt[0])hand=lt[0].querySelector("p").innerHTML;var aft=k?"":x.querySelector(".tafter").innerHTML;
-  c.innerHTML='<small></small><h3>Time’s up. Eyes up here</h3>'+(hand?'<p class="w"><b>You finish with:</b> '+D(hand)+'</p>':"");
+  c.innerHTML='<small></small><h3>Time’s up. Eyes up here.</h3>'+(hand?'<p class="w"><b>You finish with:</b> '+D(hand)+'</p>':"");
   if(aft)c.querySelector("h3").innerHTML=art?"Time’s up. "+aft:"Time’s up";if(aft&&!art)c.querySelector("h3").insertAdjacentHTML("afterend",'<p class="w">'+D(aft)+"</p>");if(art){c.classList.add("gp");c.insertAdjacentHTML("beforeend",'<div class="art">'+art+"</div>");a.querySelector(".w").innerHTML="<b>If you’re the AI:</b> turn your back to the screen now, and don’t look round.<br><b>If you’re describing:</b> face the screen. Only you will see the picture."}
   function bt(t,g){var e=mk("button","",t);e.onclick=function(v){v.stopPropagation();g();e.blur()};ctl.appendChild(e);return e}
   var plus=bt("+1 minute",function(){var i=at()[0];Q[i]+=60;tick()}),stop=bt("Stop",function(){end()}),steps=bt("See the steps",function(){set("brief")}),skip=bt("Finish here",function(){r=R[0];set("done")});
