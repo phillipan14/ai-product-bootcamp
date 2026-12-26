@@ -1313,7 +1313,7 @@
       }
 
       this._prevIndex = curr;
-      if (showOverlay) this._flashOverlay();
+      /* the control bar shows only when the mouse moves, so it never covers a slide while teaching */
     }
 
     _flashOverlay() {
