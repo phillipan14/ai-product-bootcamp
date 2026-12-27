@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The screen for when people arrive on Sunday. Full screen: F. Right arrow or clicker: opens the first deck. Names stay in this browser tab only. -->
+<!-- The screen for when people arrive on Sunday. Full screen: F. Right arrow or clicker: opens the first deck. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Welcome</title>
 <style>
 @font-face{font-family:Newsreader;font-weight:200 600;font-display:block;src:url(../fonts/newsreader.woff2) format("woff2")}
@@ -20,10 +20,6 @@ h1 span{display:inline-block;opacity:0;transform:translateY(5rem);animation:up .
 .clock b{display:block;font-weight:300;font-size:12rem;line-height:1.05;letter-spacing:-.03em}.clock b.say{font-size:7.4rem;line-height:1.2}
 .r{display:flex;flex-direction:column;min-height:0;padding-top:1rem}
 .room{flex:1;min-height:0;position:relative}canvas{position:absolute;inset:0;width:100%;height:100%}
-form{display:flex;gap:1.6rem;margin-top:2rem}
-input{flex:1;min-width:0;font:inherit;color:#fff;background:#16265C;border:2px solid #4A62A8;border-radius:1.6rem;padding:1.7rem 3rem;outline:0}input::placeholder{color:#A9BEEA;opacity:1}input:focus{border-color:#A9BEEA}
-button{font:inherit;font-weight:500;color:#0B1A4A;background:#A9BEEA;border:0;border-radius:1.6rem;padding:1.7rem 4rem;cursor:pointer}
-.ask{height:17rem;margin-top:3.6rem}.ask small{display:block;font-size:3.2rem;color:#A9BEEA}.ask p{font-size:4.8rem;line-height:1.2;font-style:italic;margin-top:.8rem;transition:opacity .6s;text-wrap:balance}
 .foot{grid-column:1/-1;font-size:3.2rem;color:#A9BEEA}
 @keyframes up{to{opacity:1;transform:none}}@keyframes in{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
@@ -33,8 +29,7 @@ button{font:inherit;font-weight:500;color:#0B1A4A;background:#A9BEEA;border:0;bo
 <p class="sub">Make a name tag, find a seat and say hello to somebody you’ve never met.</p>
 <div class="clock"><small id="lab"></small><b id="clk"></b></div></div>
 <div class="r"><div class="room"><canvas id="c" aria-hidden="true"></canvas></div>
-<form id="f" autocomplete="off"><input id="n" maxlength="14" placeholder="Type your first name to join the room" aria-label="Your first name"><button>Join</button></form>
-<div class="ask"><small>Ask the person next to you</small><p id="q"></p></div></div>
+</div>
 <p class="foot">We made this page by describing it to an AI. This afternoon, you’ll make something of your own.</p>
 </main><script>
 (function(){
@@ -47,36 +42,24 @@ function tick(){var now=Date.now(),s=STEPS.filter(function(x){return Date.parse(
  if(!s||Date.parse(s[0])-now>864e5){$("lab").textContent=s?"See you on Sunday":"Take a seat";b.className="say";b.textContent=s?"27 December, 13:30":"We’re starting now";return}
  var t=Math.ceil((Date.parse(s[0])-now)/1000),h=Math.floor(t/3600);b.className="";$("lab").textContent=s[1];b.textContent=(h?h+":":"")+two(Math.floor(t/60)%60)+":"+two(t%60)}
 tick();setInterval(tick,250);
-var Q=["What’s the best thing you’ve eaten this month?","Which app do you open first in the morning?","What do you do that your friends find strange?","What did you want to be when you were eight?","Which app would you delete from everybody’s phone?","What are you surprisingly good at?","How did you get here today, and what went wrong?","What could you talk about for an hour without notes?"],qi=0;
-$("q").textContent=Q[0];setInterval(function(){$("q").style.opacity=0;setTimeout(function(){$("q").textContent=Q[qi=(qi+1)%Q.length];$("q").style.opacity=1},650)},15000);
-// the room: everybody who joins drifts about, and people who come close are linked
+// dots drift about, and the ones that come close are linked
 var c=$("c"),x=c.getContext("2d"),W=0,H=0,k=1,P=[],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function size(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=W,h=H;W=r.width;H=r.height;k=parseFloat(getComputedStyle(document.documentElement).fontSize)/10;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);if(w)P.forEach(function(p){p.x*=W/w;p.y*=H/h})}
-function add(name){var a=Math.random()*6.28;P.push({x:W*(.15+.7*Math.random()),y:H*(.15+.7*Math.random()),vx:Math.cos(a),vy:Math.sin(a),n:name||"",t:performance.now()})}
-function names(){return P.filter(function(p){return p.n}).map(function(p){return p.n})}
-function save(){try{sessionStorage.setItem("room",JSON.stringify(names()))}catch(e){}}
-function join(n){var i=P.findIndex(function(p){return !p.n});if(i>=0)P.splice(i,1);add(n)}
-size();addEventListener("resize",size);for(var i=0;i<16;i++)add();
-try{JSON.parse(sessionStorage.getItem("room")||"[]").forEach(join)}catch(e){}
-$("f").onsubmit=function(e){e.preventDefault();var v=$("n").value.trim();if(!v)return;$("n").value="";join(v);save()};
-// click a name to take it off
-c.onclick=function(e){var r=c.getBoundingClientRect(),i=P.findIndex(function(p){return p.n&&Math.abs(p.x-e.clientX+r.left)<70*k&&e.clientY-r.top>p.y-25*k&&e.clientY-r.top<p.y+60*k});if(i>=0){P.splice(i,1);add();save()}};
+function add(){var a=Math.random()*6.28;P.push({x:W*(.15+.7*Math.random()),y:H*(.15+.7*Math.random()),vx:Math.cos(a),vy:Math.sin(a),t:performance.now()})}
+size();addEventListener("resize",size);for(var i=0;i<26;i++)add();
 var last=0;function draw(t){var dt=Math.min(50,t-last)/16;last=t;x.clearRect(0,0,W,H);var i,j,p,q,R=300*k;
- for(i=0;i<P.length;i++){p=P[i];for(j=i+1;j<P.length;j++){q=P[j];var dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,m=(p.n&&q.n?170:80)*k;
+ for(i=0;i<P.length;i++){p=P[i];for(j=i+1;j<P.length;j++){q=P[j];var dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,m=120*k;
    if(d<m){var f=.02*(1-d/m)*dt;p.vx-=dx/d*f*3;p.vy-=dy/d*f*3;q.vx+=dx/d*f*3;q.vy+=dy/d*f*3}
    if(d<R){x.strokeStyle="rgba(169,190,234,"+(.55*(1-d/R))+")";x.lineWidth=2*k;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
- for(i=0;i<P.length;i++){p=P[i];var s=Math.hypot(p.vx,p.vy)||1,e=(p.n?80:20)*k,b=(p.n?70:20)*k;p.vx/=s;p.vy/=s;
+ for(i=0;i<P.length;i++){p=P[i];var s=Math.hypot(p.vx,p.vy)||1,e=20*k,b=20*k;p.vx/=s;p.vy/=s;
    if(p.x<e)p.vx+=.05*dt;if(p.x>W-e)p.vx-=.05*dt;if(p.y<20*k)p.vy+=.05*dt;if(p.y>H-b)p.vy-=.05*dt;
    if(!calm){p.x+=p.vx*.45*k*dt;p.y+=p.vy*.45*k*dt}p.x=Math.max(e*.8,Math.min(W-e*.8,p.x));p.y=Math.max(14*k,Math.min(H-b*.8,p.y));
-   var g=Math.min(1,(t-p.t)/500),r=(p.n?13:7)*k*Math.max(0,g);
-   if(p.n&&t-p.t<1600){var u=(t-p.t)/1600;x.strokeStyle="rgba(255,255,255,"+(1-u)+")";x.lineWidth=3*k;x.beginPath();x.arc(p.x,p.y,Math.max(0,20+u*110)*k,0,6.3);x.stroke()}
-   x.fillStyle=p.n?"#fff":"#6F88C9";x.beginPath();x.arc(p.x,p.y,r,0,6.3);x.fill();
-   if(p.n){x.font="500 "+34*k+'px Newsreader,"Songti SC","Noto Serif SC",SimSun,serif';x.textAlign="center";x.lineWidth=8*k;x.strokeStyle="#0B1A4A";x.lineJoin="round";x.strokeText(p.n,p.x,p.y+48*k);x.fillText(p.n,p.x,p.y+48*k)}}
+   var g=Math.min(1,(t-p.t)/500),r=8*k*Math.max(0,g);
+   x.fillStyle="#A9BEEA";x.beginPath();x.arc(p.x,p.y,r,0,6.3);x.fill();}
  requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
-// keys: the box only counts as typing when there's something in it
-addEventListener("keydown",function(e){var typing=document.activeElement==$("n");
- if(e.key=="PageDown"||(e.key=="ArrowRight"&&!(typing&&$("n").value))){e.preventDefault();location.href="../day1-1-why-we-are-here.html"}
- else if((e.key=="f"||e.key=="F")&&!typing&&!e.metaKey&&!e.ctrlKey){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}});
+addEventListener("keydown",function(e){
+ if(e.key=="PageDown"||e.key=="ArrowRight"||e.key==" "){e.preventDefault();location.href="../day1-1-why-we-are-here.html"}
+ else if((e.key=="f"||e.key=="F")&&!e.metaKey&&!e.ctrlKey){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){})}});
 })();
 </script></body></html>
