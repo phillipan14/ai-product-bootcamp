@@ -572,6 +572,12 @@ section[data-go]:has(>.dw) .dw-p{white-space:pre-line;display:grid;place-items:c
 .go .warn{position:absolute;left:0;right:0;top:0;padding:26px 120px;background:#2F55A8;color:#fff;font-size:42px;font-weight:600;display:none}.go .warn.on{display:block}
 section[data-go]:has(>.tsk)>.xtimer .tafter{display:block;font-size:32px;color:#53617A;max-width:none}section[data-go]:has(>.tsk)>.xtimer .tdisp{font-size:44px!important}
 .go button,.go .st>*,.go .warn{text-box:trim-both cap alphabetic}.go button{line-height:1;padding:28px 38px}.go .big{padding:58px 110px}.go .ctl button{padding:21px 24px}.go .big,.go .len{display:inline-block;vertical-align:middle}.go .len{text-box:trim-both cap alphabetic;line-height:1;margin-top:64px}.go .warn{padding:44px 120px}.go .clk{margin-top:96px}
+.go-b .how{background:none!important;border-radius:0!important;padding:0!important}.go-b.cs aside>*{background:none!important;padding:0!important;margin:0!important;border:0!important}.go .bar{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;grid-column:1/-1}
+.go .bar li{position:relative;overflow:hidden;border-radius:14px;background:#F1F5FC;color:#53617A;padding:20px 24px 30px;font-size:30px;line-height:1.18;display:flex;flex-direction:column;gap:10px}.go .bar li b{font-weight:500;text-wrap:balance}.go .bar li em{font-style:normal;font-size:28px;font-variant-numeric:tabular-nums lining-nums}
+.go .bar li.on{background:#0B1A4A;color:#fff}.go .bar li.on b{font-weight:600}.go .bar li.on em{color:#A9BEEA}.go .bar li.ok{color:#7C88A0}.go .bar li.ok em{color:#2F55A8;font-weight:600}
+.go .bar u{position:absolute;left:0;bottom:0;height:10px;width:0;background:#7FA0EA}.go .bar li.ok u{background:#A9BEEA}
+section[data-go=run]>.go:has(.ms){justify-content:flex-start;padding-top:56px}.go-b.ms .clk{font-size:290px;margin:56px 0 36px}.go-b.ms .seg{display:none}.go-b.ms .how{min-height:0}.go-b.ms.cs .clk{font-size:220px;margin:46px 0 22px}.go-b.ms.cs aside{font-size:31px;line-height:1.27;padding:28px 34px;align-self:start;margin-top:34px}
+.go-b .mv{animation:gomv .7s ease-out}@keyframes gomv{from{opacity:0;transform:translateX(60px)}}@media(prefers-reduced-motion:reduce){.go-b .mv{animation:none}}
 section[data-go]>.go~.lk{z-index:31}section:is([data-go=ready],[data-go=done])>.lk{background-image:url(img/arena-lockup-ivory.png)}
 </style><script>(function(){
 var G={"rounds": {}, "side": [], "sidetext": "Keep this going while the next slide is up."},last=0;
@@ -580,7 +586,8 @@ function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==und
 function txt(s,q){var e=s.querySelector(q);return e?e.innerHTML:""}
 function len(t){return t%60?(t<60?t+" seconds":Math.floor(t/60)+" min "+t%60+" sec"):t==60?"1 minute":t/60+" minutes"}
 function D(t){return/[.?!…:”’)]\s*$/.test(t.replace(/<[^>]+>/g,""))?t:t+"."}
-function beep(){try{var C=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());C.resume();[0,.28].forEach(function(d,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+d;o.connect(g);g.connect(C.destination);o.frequency.value=i?880:660;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)})}catch(e){}}
+function sh(t){return t<60?t+" sec":t/60+" min"}
+function beep(one){try{var C=window._ac||(window._ac=new (window.AudioContext||window.webkitAudioContext)());C.resume();(one===1?[0]:[0,.28]).forEach(function(d,i){var o=C.createOscillator(),g=C.createGain(),t=C.currentTime+d;o.connect(g);g.connect(C.destination);o.frequency.value=i?880:660;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.start(t);o.stop(t+.6)})}catch(e){}}
 function Act(s,n){                                   // one exercise slide
   var x=s.querySelector(".xtimer"),k=s.querySelector(".tsk"),R=(G.rounds[n]||[1,"Round"]),r=1,iv=0,warned=0,me=this;
   var T=k?x.dataset.steps.split(",").map(Number):[+x.dataset.sec],Q=T.slice(),t0=0;
@@ -592,26 +599,27 @@ function Act(s,n){                                   // one exercise slide
   var o=mk("div","go"),a=mk("div","go-a"),b=mk("div","go-b"),c=mk("div","go-c"),w=mk("div","warn","Still running. Press again to stop early."),ctl=mk("div","ctl");
   var sum=T.reduce(function(p,q){return p+q},0),cs=k&&(k.querySelector(".case")||(/on the right/.test(k.querySelector("ol").textContent)?k.querySelector("aside .g"):null)),of=R[2]||0;
   a.innerHTML='<small></small><h3>'+title+'</h3><p class="w">'+txt(s,".tsk-w")+'</p><button class="big">Go</button><span class="len">'+len(sum)+'</span>';
-  b.innerHTML='<div class="st"><span>'+title+'</span><b></b></div><div class="mn"><div class="clk"></div><div class="seg">'+T.map(function(q){return'<i style="flex-grow:'+q+'"><u></u></i>'}).join("")+'</div><h4></h4><p class="how"></p></div>'+(cs?"<aside>"+cs.innerHTML+"</aside>":"");if(cs)b.classList.add("cs");
+  b.innerHTML='<div class="st"><span>'+title+'</span><b></b></div>'+(T.length>1?'<ol class="bar">'+T.map(function(q,i){return"<li><b>"+(i+1)+". "+L[i][0]+"</b><em></em><u></u></li>"}).join("")+"</ol>":"")+'<div class="mn"><div class="clk"></div><div class="seg">'+T.map(function(q){return'<i style="flex-grow:'+q+'"><u></u></i>'}).join("")+'</div><h4></h4><p class="how"></p></div>'+(cs?"<aside>"+cs.innerHTML+"</aside>":"");if(cs)b.classList.add("cs");if(T.length>1)b.classList.add("ms");
   if(!k){b.querySelector("h4").remove();b.querySelector(".how").outerHTML='<ul class="all n'+Z.length+'">'+Z.map(function(z){return"<li>"+z+"</li>"}).join("")+"</ul>";if(art){b.classList.add("gp");b.insertAdjacentHTML("beforeend",'<div class="art">'+art+"</div>")}}
   var hand="",lt=s.querySelectorAll(".tsk aside .lt");if(lt[0])hand=lt[0].querySelector("p").innerHTML;var aft=k?"":x.querySelector(".tafter").innerHTML;
   c.innerHTML='<small></small><h3>Time’s up. Eyes up here.</h3>'+(hand?'<p class="w"><b>You finish with:</b> '+D(hand)+'</p>':"");
   if(aft)c.querySelector("h3").innerHTML=art?"Time’s up. "+aft:"Time’s up";if(aft&&!art)c.querySelector("h3").insertAdjacentHTML("afterend",'<p class="w">'+D(aft)+"</p>");if(art){c.classList.add("gp");c.insertAdjacentHTML("beforeend",'<div class="art">'+art+"</div>");a.querySelector(".w").innerHTML="<b>If you’re the AI:</b> turn your back to the screen now, and don’t look round.<br><b>If you’re describing:</b> face the screen. Only you will see the picture."}
   function bt(t,g){var e=mk("button","",t);e.onclick=function(v){v.stopPropagation();g();e.blur()};ctl.appendChild(e);return e}
-  var plus=bt("+1 minute",function(){var i=at()[0];Q[i]+=60;tick()}),stop=bt("Stop",function(){end()}),steps=bt("See the steps",function(){set("brief")}),skip=bt("Finish here",function(){r=R[0];set("done")});
+  var plus=bt("+1 minute",function(){var i=at()[0];Q[i]+=60;tick()}),nx=bt("Next step",function(){var i=at()[0],e=0;for(var j=0;j<i;j++)e+=Q[j];Q[i]=Math.max(1,el()-e);tick()}),stop=bt(T.length>1?"Stop all":"Stop",function(){end()}),steps=bt("See the steps",function(){set("brief")}),skip=bt("Finish here",function(){r=R[0];set("done")});
   [a,b,c,w,ctl].forEach(function(e){o.appendChild(e)});s.insertBefore(o,s.querySelector(".lk"));
   a.querySelector(".big").onclick=function(v){v.stopPropagation();v.target.blur();start()};
-  {x.querySelector("button").removeAttribute("onclick");x.querySelector("button").textContent="Ready?";x.querySelector("button").onclick=function(v){v.target.blur();set(iv?"run":"ready")};x.querySelector(".tdisp").textContent=len(sum);x.querySelector(".tafter").textContent=R[0]>1?R[0]+" "+R[1].toLowerCase()+"s, one clock each":aft&&!art?aft:""}
+  {x.querySelector("button").removeAttribute("onclick");x.querySelector("button").textContent="Ready?";x.querySelector("button").onclick=function(v){v.target.blur();set(iv?"run":"ready")};x.querySelector(".tdisp").textContent=len(sum)+(T.length>1?", in "+T.length+" timed steps":"");x.querySelector(".tafter").textContent=R[0]>1?R[0]+" "+R[1].toLowerCase()+"s, one clock each":aft&&!art?aft:""}
   function el(){return Math.floor((Date.now()-t0)/1000)}
   function at(){var e=0,q=el();for(var i=0;i<Q.length;i++){e+=Q[i];if(q<e)return[i,e-q]}return[Q.length-1,0]}
   function set(z){s.dataset.go=z;if(z!="run"){w.classList.remove("on");warned=0}
     a.querySelector("small").textContent=R[0]>1?R[1]+" "+(r+of)+(of?"":" of "+R[0]):"Everybody ready?";c.querySelector("small").textContent=R[0]>1?R[1]+" "+(r+of)+(of?"":" of "+R[0])+" finished":"Stop";
-    plus.hidden=stop.hidden=z!="run";steps.hidden=z=="done";skip.hidden=!(R[0]>1&&r<R[0]&&z!="run");[plus,stop,steps,skip].forEach(function(e){e.style.display=e.hidden?"none":""})}
-  function tick(){var q=el(),all=Q.reduce(function(p,v){return p+v},0),l=Math.max(0,all-q),i=at()[0],d=b.querySelector(".clk");
-    d.textContent=f(l);d.classList.toggle("end",l<=30);
-    b.querySelector(".st b").textContent=(Q.length>1?"Step "+(i+1)+" of "+Q.length+", "+f(at()[1])+" left":"");
-    if(L[i]&&b._i!==i){b._i=i;b.querySelector("h4").innerHTML=L[i][0];b.querySelector(".how").innerHTML=L[i][1]}
-    var e=0;[].forEach.call(b.querySelectorAll(".seg u"),function(u,j){u.style.width=Math.max(0,Math.min(1,(q-e)/Q[j]))*100+"%";e+=Q[j]});
+    plus.hidden=stop.hidden=z!="run";steps.hidden=z=="done";nx.hidden=z!="run"||T.length<2||at()[0]==T.length-1;skip.hidden=!(R[0]>1&&r<R[0]&&z!="run");[plus,nx,stop,steps,skip].forEach(function(e){e.style.display=e.hidden?"none":""})}
+  function tick(){var q=el(),all=Q.reduce(function(p,v){return p+v},0),l=Math.max(0,all-q),A=at(),i=A[0],m=Q.length>1,v=m?A[1]:l,d=b.querySelector(".clk");
+    d.textContent=f(v);d.classList.toggle("end",v<=(m?10:30));
+    b.querySelector(".st b").textContent=(m?f(l)+" left in total":"");
+    if(L[i]&&b._i!==i){if(b._i>=0&&l>0){beep(1);[".clk","h4",".how"].forEach(function(q){var e=b.querySelector(q);e.classList.remove("mv");e.offsetWidth;e.classList.add("mv")})}b._i=i;nx.style.display=m&&i<Q.length-1?"":"none";b.querySelector("h4").innerHTML=L[i][0];b.querySelector(".how").innerHTML=L[i][1]}
+    [].forEach.call(b.querySelectorAll(".bar li"),function(c,j){c.className=j<i?"ok":j==i?"on":"";c.querySelector("em").textContent=j<i?"Done":j==i?"Now":sh(Q[j])});
+    [".seg u",".bar u"].forEach(function(z){var e=0;[].forEach.call(b.querySelectorAll(z),function(u,j){u.style.width=Math.max(0,Math.min(1,(q-e)/Q[j]))*100+"%";e+=Q[j]})});
     if(l<=0){beep();end()}}
   function start(){clearInterval(iv);Q=T.slice();t0=Date.now();b._i=-1;iv=setInterval(tick,250);set("run");tick()}
   function end(){clearInterval(iv);iv=0;set("done")}
