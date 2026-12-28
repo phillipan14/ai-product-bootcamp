@@ -279,6 +279,10 @@ deck-stage section:not([data-label=Title]):has(.ds.work)::after{content:"Laptops
 .ds{--ink:#0B1A4A;--action:#2F55A8;--warning:#B42318;--line:#CBD7EA;--paper:#FFFFFF;
     --near:16px;--apart:48px;color:var(--ink);font-size:38px;line-height:1.22}
 .ds *{box-sizing:border-box}
+.ds .mk{display:grid;gap:18px}.ds .mk>div{display:grid;grid-template-columns:390px 1fr;align-items:center;gap:40px}
+.ds .mk>div>b{font-size:46px;line-height:1.1;font-weight:500}.ds .mk>div>b small{display:block;font-size:34px;font-weight:400;color:var(--action);margin-top:10px;line-height:1.2}
+.ds .mk .ic{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}.ds .mk figure{margin:0;text-align:center;font-size:32px;line-height:1.15}
+.ds .mk img{display:block;width:112px;height:112px;border-radius:25px;margin:0 auto 6px;box-shadow:0 0 0 2px var(--line)}
 .ds .ui,.ds code{font-family:system-ui,sans-serif;font-size:32px;line-height:1.25;letter-spacing:-.015em}
 .ds code{font-family:monospace;white-space:nowrap}
 .ds .pair,.ds .split,.ds .thirds{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
